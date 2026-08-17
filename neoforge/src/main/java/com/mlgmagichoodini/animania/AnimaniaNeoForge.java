@@ -4,11 +4,13 @@ import com.mlgmagichoodini.animania.common.ModSoundEvents;
 import com.mlgmagichoodini.animania.common.blocks.ModBlocks;
 import com.mlgmagichoodini.animania.common.creativeTab.ModCreativeTabs;
 import com.mlgmagichoodini.animania.common.items.ModItems;
+import com.mlgmagichoodini.animania.common.loottables.*;
 import com.mlgmagichoodini.animania.common.tileentities.ModBlockEntities;
 import com.mlgmagichoodini.animania.config.AnimaniaCommonConfig;
 import com.mlgmagichoodini.animania.config.AnimaniaConfigDefaults;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.Entity;
@@ -23,6 +25,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
+import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModLoadingContext;
@@ -64,6 +68,28 @@ public class AnimaniaNeoForge {
 
     private static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(BuiltInRegistries.ITEM, AnimaniaCommon.MOD_ID);
+
+    // In AnimaniaNeoForge, alongside other DeferredRegisters:
+    private static final DeferredRegister<LootItemConditionType> LOOT_CONDITIONS =
+            DeferredRegister.create(Registries.LOOT_CONDITION_TYPE, Constants.MOD_ID);
+
+    private static final DeferredRegister<LootItemFunctionType<?>> LOOT_FUNCTIONS =
+            DeferredRegister.create(Registries.LOOT_FUNCTION_TYPE, Constants.MOD_ID);
+
+    public static final DeferredHolder<LootItemConditionType, LootItemConditionType> ENTITY_FED =
+            LOOT_CONDITIONS.register("entity_fed", () -> new LootItemConditionType(EntityFedCondition.CODEC));
+
+    public static final DeferredHolder<LootItemConditionType, LootItemConditionType> ENTITY_WATERED =
+            LOOT_CONDITIONS.register("entity_watered", () -> new LootItemConditionType(EntityWateredCondition.CODEC));
+
+    public static final DeferredHolder<LootItemConditionType, LootItemConditionType> ENTITY_GENDER =
+            LOOT_CONDITIONS.register("entity_gender", () -> new LootItemConditionType(EntityGenderCondition.CODEC));
+
+    public static final DeferredHolder<LootItemFunctionType<?>, LootItemFunctionType<AddMoreFunction>> ADD_MORE =
+            LOOT_FUNCTIONS.register("add_more", () -> new LootItemFunctionType<>(AddMoreFunction.CODEC));
+
+    public static final DeferredHolder<LootItemFunctionType<?>, LootItemFunctionType<WoolColorFunction>> WOOL_COLOR =
+            LOOT_FUNCTIONS.register("wool_color", () -> new LootItemFunctionType<>(WoolColorFunction.CODEC));
 
     public static final DeferredHolder<FluidType, FluidType> SLOP_TYPE =
             FLUID_TYPES.register("slop", () -> new FluidType(FluidType.Properties.create()) {
@@ -144,6 +170,8 @@ public class AnimaniaNeoForge {
         ITEMS.register(modEventBus);
         SOUND_EVENTS.register(modEventBus);
 
+        LOOT_CONDITIONS.register(modEventBus);
+        LOOT_FUNCTIONS.register(modEventBus);
         ModBlocks.BLOCKS.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
         ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);

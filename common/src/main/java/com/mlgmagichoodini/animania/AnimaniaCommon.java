@@ -1,5 +1,7 @@
 package com.mlgmagichoodini.animania;
 
+import com.mlgmagichoodini.animania.common.loottables.ModLootConditions;
+import com.mlgmagichoodini.animania.common.loottables.ModLootFunctions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
