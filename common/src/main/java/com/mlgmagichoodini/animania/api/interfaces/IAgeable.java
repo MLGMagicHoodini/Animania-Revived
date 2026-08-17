@@ -1,0 +1,22 @@
+package com.mlgmagichoodini.animania.api.interfaces;
+
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.world.entity.Entity;
+
+public interface IAgeable extends IAnimaniaAnimal {
+
+    EntityDataAccessor<Integer> getAgeParam();
+
+    default void setAge(int age) {
+        EntityDataAccessor<Integer> param = getAgeParam();
+        if (param != null)
+            ((Entity) this).getEntityData().set(param, age);
+    }
+
+    default int getAge() {
+        EntityDataAccessor<Integer> param = getAgeParam();
+        if (param != null)
+            return ((Entity) this).getEntityData().get(param);
+        return 0;
+    }
+}

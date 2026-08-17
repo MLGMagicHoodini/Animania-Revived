@@ -1,5 +1,7 @@
 package com.mlgmagichoodini.animania.platform.services;
 
+import net.minecraft.world.level.block.Block;
+
 public interface IPlatformHelper {
 
     String getPlatformName();
@@ -11,4 +13,6 @@ public interface IPlatformHelper {
     default String getEnvironmentName() {
         return isDevelopmentEnvironment() ? "development" : "production";
     }
+
+    Block getSeedsBlock();
 }
