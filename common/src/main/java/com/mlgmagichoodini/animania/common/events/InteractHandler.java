@@ -2,7 +2,6 @@ package com.mlgmagichoodini.animania.common.events;
 
 import com.mlgmagichoodini.animania.AnimaniaCommon;
 import com.mlgmagichoodini.animania.api.interfaces.IAnimaniaAnimal;
-import com.mlgmagichoodini.animania.common.blocks.BlockSeeds;
 import com.mlgmagichoodini.animania.common.handler.AdvancementHandler;
 import com.mlgmagichoodini.animania.config.AnimaniaConfigDefaults;
 import com.mlgmagichoodini.animania.platform.Services;
@@ -49,13 +48,13 @@ public class InteractHandler {
 
         BlockState seedState;
         if (stack.is(Items.WHEAT_SEEDS))
-            seedState = Services.PLATFORM.getSeedsBlock().defaultBlockState();
+            seedState = Services.PLATFORM.getSeedsBlockWheat().defaultBlockState();
         else if (stack.is(Items.PUMPKIN_SEEDS))
-            seedState = Services.PLATFORM.getSeedsBlock().defaultBlockState().setValue(BlockSeeds.VARIANT, BlockSeeds.SeedType.PUMPKIN);
+            seedState = Services.PLATFORM.getSeedsBlockPumpkin().defaultBlockState();
         else if (stack.is(Items.MELON_SEEDS))
-            seedState = Services.PLATFORM.getSeedsBlock().defaultBlockState().setValue(BlockSeeds.VARIANT, BlockSeeds.SeedType.MELON);
+            seedState = Services.PLATFORM.getSeedsBlockMelon().defaultBlockState();
         else
-            seedState = Services.PLATFORM.getSeedsBlock().defaultBlockState().setValue(BlockSeeds.VARIANT, BlockSeeds.SeedType.BEETROOT);
+            seedState = Services.PLATFORM.getSeedsBlockBeetroot().defaultBlockState();
 
         level.setBlock(pos, seedState, 3);
         player.swing(net.minecraft.world.InteractionHand.MAIN_HAND);

@@ -14,5 +14,8 @@ public interface IPlatformHelper {
         return isDevelopmentEnvironment() ? "development" : "production";
     }
 
-    Block getSeedsBlock();
+    Block getSeedsBlockWheat();
+    Block getSeedsBlockPumpkin();
+    Block getSeedsBlockMelon();
+    Block getSeedsBlockBeetroot();
 }
